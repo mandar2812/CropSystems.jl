@@ -1,0 +1,10 @@
+[deps]
+CropSystems = "51ec8ace-31db-488d-945d-394b47ab3526"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[sources]
+CropSystems = {path = ".."}
+
+[compat]
+Documenter = "1"
+julia = "1.10"

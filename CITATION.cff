@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "CropSystems.jl: Mechanistic Soybean and Corn Crop-Soil ODE Systems in Julia"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Mandar
+    family-names: Chandorkar
+repository-code: "https://github.com/mandar2812/CropSystems.jl"
+url: "https://mandar2812.github.io/CropSystems.jl"
+license: MPL-2.0
+version: 0.1.0
+date-released: "2026-12-01"
+keywords:
+  - crop-modeling
+  - julia
+  - modelingtoolkit
+  - differential-equations
+  - soybean
+  - corn
