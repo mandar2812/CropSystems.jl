@@ -15,7 +15,3 @@ This directory contains two anonymized site-years of daily weather and soil prop
   - `ALLSKY_SFC_SW_DIFF`: all-sky surface diffuse shortwave irradiance (MJ/m²/day)
   - `RH2M`: 2 m relative humidity (%)
   - `WS2M`: 2 m wind speed (m/s)
-
-## Anonymization Procedure
-
-Administrative labels and precise coordinates were removed from the site records, and latitudes were rounded to the nearest whole degree (`42.0°N` and `43.0°N`, retained only for daylength and solar elevation calculations). Note that anonymization removes labels rather than making a meteorological series cryptographically unmatchable to a reanalysis grid cell; the purpose is to provide a self-contained physical example rather than a benchmark dataset for any particular region.
