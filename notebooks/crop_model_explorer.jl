@@ -1,17 +1,19 @@
 ### A Pluto.jl notebook ###
-# v0.20.21
+# v1.1.0
 
 using Markdown
 using InteractiveUtils
 
 # This Pluto notebook uses @bind for interactivity. When running this notebook outside of Pluto, the following 'mock version' of @bind gives bound variables a default value (instead of an error).
 macro bind(def, element)
-    quote
+    #! format: off
+    return quote
         local iv = try Base.loaded_modules[Base.PkgId(Base.UUID("6e696c72-6542-2067-7265-42206c756150"), "AbstractPlutoDingetjes")].Bonds.initial_value catch; b -> missing; end
         local el = $(esc(element))
         global $(esc(def)) = Core.applicable(Base.get, el) ? Base.get(el) : iv(el)
         el
     end
+    #! format: on
 end
 
 # ╔═╡ 10000001-0000-4000-8000-000000000001
@@ -83,14 +85,17 @@ begin
     Δyield = pert_res.yield_bu_ac - base_res.yield_bu_ac
     mat_str = pert_res.matured ? "Reached maturity (DVS ≥ 1.9)" : "Season ended before maturity"
 
-    md"""
-    **Simulation status:** $(mat_str) in **$(round(Int, pert_res.duration_days)) days** |
+    # Interpolate first, then parse as Markdown. In an `md"""` string the `$`
+    # markers survive into the Markdown parser, which pairs `$...$` LaTeX spans
+    # with the `$` of `$(...)` and silently drops the values from the output.
+    Markdown.parse("""
+    **Simulation status:** $mat_str in **$(round(Int, pert_res.duration_days)) days** |
     **GDD budget:** $(round(Int, pert_res.gdd_budget)) °C·d |
     **Illustrative yield:** $(@sprintf("%.1f", pert_res.yield_bu_ac)) bu/ac
-    (baseline: $(@sprintf("%.1f", base_res.yield_bu_ac)) bu/ac, $\Delta = $(@sprintf("%+.1f", Δyield))$ bu/ac) |
+    (baseline: $(@sprintf("%.1f", base_res.yield_bu_ac)) bu/ac, Δ = $(@sprintf("%+.1f", Δyield)) bu/ac) |
     **Grain protein:** $(@sprintf("%.1f", pert_res.protein_pct))% |
     **Solve time (2 runs):** $(@sprintf("%.1f", elapsed_ms)) ms
-    """
+    """)
 end
 
 # ╔═╡ 10000007-0000-4000-8000-000000000007
